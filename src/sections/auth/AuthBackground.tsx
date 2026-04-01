@@ -1,0 +1,45 @@
+// material-ui
+import { useTheme } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import { useLocation } from 'react-router-dom';
+import { ThemeDirection } from 'config';
+import { getBrandColors } from 'config';
+
+export default function AuthBackground() {
+  const theme = useTheme();
+  const { pathname } = useLocation();
+  const colors = getBrandColors(theme.palette.mode === 'dark');
+  const isLoginPath = pathname === '/' || pathname === '/login';
+
+  return (
+    <Box
+      sx={{
+        position: 'absolute',
+        inset: 0,
+        zIndex: -1,
+        transform: theme.direction === ThemeDirection.RTL ? 'rotate(180deg)' : 'inherit',
+        display: 'grid',
+        placeItems: 'center',
+        overflow: 'hidden',
+        ...(isLoginPath && {
+          background: '#FFFFFF'
+        })
+      }}
+    >
+      {!isLoginPath && (
+        <Box
+          sx={{
+            position: 'absolute',
+            right: '-20vw',
+            top: 0,
+            width: '70vw',
+            height: '100%',
+            transform: 'skewX(-15deg)',
+            background: `${colors.navy}10`,
+            display: { xs: 'none', md: 'block' }
+          }}
+        />
+      )}
+    </Box>
+  );
+}
