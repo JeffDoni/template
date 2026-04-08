@@ -8,12 +8,12 @@ import Stack from '@mui/material/Stack';
 import useAuth from 'hooks/useAuth';
 import AuthWrapper from 'sections/auth/AuthWrapper';
 import AuthLogin from 'sections/auth/jwt/AuthLogin';
-import faviconLogo from 'assets/images/logo/favicon.png';
+import faviconLogo from 'assets/images/logo/simple-swift-soft.svg';
 
 // ================================|| JWT - ENTRAR ||================================ //
 
-const BLUE = '#0B4FA8';
-const RED = '#D62839';
+const BLUE = '#01427A';
+const RED = '#9C0A0D';
 const BG_CARD = '#FFFFFF';
 
 function LogoMark({ size = 40 }: { size?: number }) {

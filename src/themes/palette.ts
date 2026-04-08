@@ -17,41 +17,40 @@ import { PresetColor } from 'types/config';
 export default function Palette(mode: ThemeMode, presetColor: PresetColor) {
   const colors: PalettesProps = mode === ThemeMode.DARK ? presetDarkPalettes : presetPalettes;
 
-  // Gerar paleta amarelo-esverdeada baseada na cor principal (mais amarelada)
-  // Usando tons mais claros e escuros da cor base
+  // Destaque quente #FFBC7D (Elementor — site Gaideski Contábil)
   colors.gold =
     mode === ThemeMode.DARK
       ? [
-          '#1F1D0D', // 0 - muito escuro
-          '#2F2C14', // 1
-          '#45421C', // 2
-          '#656129', // 3
-          '#8A8537', // 4
-          '#E4D84A', // 5 - main (mais amarelado)
-          '#C4BC3F', // 6
-          '#A69F35', // 7
-          '#7D7A28', // 8
-          '#55551C' // 9 - muito escuro
+          '#2A2218',
+          '#3D3224',
+          '#5C4A35',
+          '#7A6246',
+          '#9A7A58',
+          '#FFBC7D',
+          '#E09A5C',
+          '#C17845',
+          '#8A5530',
+          '#4A2E1A'
         ]
       : [
-          '#F7F7E8', // 0 - muito claro
-          '#F0EDD0', // 1
-          '#E4DEA8', // 2
-          '#D8CF80', // 3
-          '#CCC058', // 4
-          '#D4C83D', // 5 - main (mais amarelado)
-          '#B8A934', // 6
-          '#9A8A2B', // 7
-          '#736821', // 8
-          '#4D4616' // 9 - muito escuro
+          '#FFF8F0',
+          '#FFECD9',
+          '#FFE0C2',
+          '#FFD4AB',
+          '#FFC894',
+          '#FFBC7D',
+          '#E09A5C',
+          '#C17845',
+          '#A35F35',
+          '#6B3D22'
         ];
 
   let greyPrimary = [
     '#ffffff',
-    '#fafafa',
-    '#f5f5f5',
-    '#f0f0f0',
-    '#d9d9d9',
+    '#F9F9F9',
+    '#F4F4F4',
+    '#EAEAEA',
+    '#D2D2D2',
     '#bfbfbf',
     '#8c8c8c',
     '#595959',
@@ -114,10 +113,10 @@ export default function Palette(mode: ThemeMode, presetColor: PresetColor) {
         activatedOpacity: 0.12,
         disabledOpacity: 0.38
       },
-      divider: mode === ThemeMode.DARK ? alpha(paletteColor.grey[900]!, 0.06) : paletteColor.grey[200],
+      divider: mode === ThemeMode.DARK ? alpha(paletteColor.grey[900]!, 0.06) : '#D2D2D2',
       background: {
         paper: '#FFFFFF',
-        default: '#FFFFFF'
+        default: '#F9F9F9'
       }
     }
   });

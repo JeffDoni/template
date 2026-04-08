@@ -7,17 +7,16 @@ export const twitterColor = '#1DA1F2';
 export const facebookColor = '#3b5998';
 export const linkedInColor = '#0e76a8';
 
-// === PALETA ===
-export const BRAND_NAVY = '#0B4FA8';
-export const BRAND_GOLD = '#D62839';
+// === PALETA (alinhada ao site gaideskicontabilidade.com.br / Elementor kit) ===
+export const BRAND_NAVY = '#01427A';
+export const BRAND_GOLD = '#9C0A0D';
 export const BRAND_IVORY = '#FFFFFF';
 
 // Função para obter cores adaptativas ao tema
 export const getBrandColors = (isDark: boolean) => ({
-  // Em dark mantemos a identidade
   navy: BRAND_NAVY,
-  gold: isDark ? '#E03E4E' : BRAND_GOLD,
-  ivory: isDark ? '#EAF1FF' : BRAND_IVORY
+  gold: isDark ? '#C44A4D' : BRAND_GOLD,
+  ivory: isDark ? '#E8EEF3' : BRAND_IVORY
 });
 
 export const APP_DEFAULT_PATH = '/devices';

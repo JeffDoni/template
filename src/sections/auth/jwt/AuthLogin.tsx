@@ -21,7 +21,7 @@ import { motion } from 'framer-motion';
 import IconButton from 'components/@extended/IconButton';
 import AnimateButton from 'components/@extended/AnimateButton';
 import useAuth from 'hooks/useAuth';
-import faviconLogo from 'assets/images/logo/favicon.png';
+import faviconLogo from 'assets/images/logo/simple-swift-soft.svg';
 
 // assets
 import EyeOutlined from '@ant-design/icons/EyeOutlined';
@@ -33,11 +33,11 @@ import LockOutlined from '@ant-design/icons/LockOutlined';
 
 // ============================|| JWT - LOGIN ||============================ //
 
-const BLUE = '#0B4FA8';
+const BLUE = '#01427A';
 const INPUT_BG = '#F8FAFF';
 const PILL_BG = '#EEF3FF';
 const PILL_ACTIVE_BG = '#DCE8FF';
-const ERROR_RED = '#D62839';
+const ERROR_RED = '#9C0A0D';
 const MUTED = 'rgba(35,49,66,0.65)';
 
 const containerVariants = {

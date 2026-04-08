@@ -43,7 +43,7 @@ export default function Footer() {
               fontWeight: 500,
               transition: 'all 0.2s ease',
               '&:hover': {
-                color: theme.palette.mode === 'dark' ? '#D4B87A' : BRAND_GOLD,
+                color: theme.palette.mode === 'dark' ? '#E8A5A7' : BRAND_GOLD,
                 opacity: 0.8
               }
             }}

@@ -34,43 +34,45 @@ export default function Theme1(colors: PalettesProps, mode: ThemeMode): PaletteT
     A800: grey[16]
   };
   const contrastText = '#fff';
-  // Cor verde escura para texto dos botões primary
-  const primaryContrastText = mode === ThemeMode.DARK ? '#3D6B1F' : '#2D5016';
+  // Texto sobre primária: branco no azul #01427A (site Gaideski Contábil)
+  const primaryContrastText = '#FFFFFF';
 
+  // Escala derivada de #01427A (Elementor global do site)
   let primaryColors = [
-    '#F7F7E8', // lighter - amarelo esverdeado muito claro (mais amarelado)
-    '#F0EDD0', // 100
-    '#E4DEA8', // 200
-    '#D8CF80', // light
-    '#CCC058', // 400
-    '#D4C83D', // main - amarelo esverdeado (mais amarelado)
-    '#B8A934', // dark
-    '#9A8A2B', // 700
-    '#736821', // darker
-    '#4D4616' // 900
+    '#E8EEF3',
+    '#D1DDE8',
+    '#A3BBD2',
+    '#6B93B8',
+    '#356891',
+    '#01427A',
+    '#013863',
+    '#012E52',
+    '#012441',
+    '#011A30'
   ];
-  let errorColors = ['#FFE7D3', '#FF805D', '#FF4528', '#DB271D', '#930C1A'];
+  // Acento vermelho #9C0A0D + sucesso #40C266 (home Elementor)
+  let errorColors = ['#FCE8E9', '#E8A5A7', '#C73E42', '#9C0A0D', '#6B0709'];
   let warningColors = ['#FFF6D0', '#FFCF4E', '#FFB814', '#DB970E', '#935B06'];
-  let infoColors = ['#DCF0FF', '#7EB9FF', '#549BFF', '#3D78DB', '#1A3D93'];
-  let successColors = ['#EAFCD4', '#8AE65B', '#58D62A', '#3DB81E', '#137C0D'];
+  let infoColors = ['#E8EEF3', '#B3C9D9', '#7EA4BF', '#01427A', '#012E52'];
+  let successColors = ['#E8F8EC', '#A8E6B8', '#70D890', '#40C266', '#2A7D45'];
 
   if (mode === ThemeMode.DARK) {
     primaryColors = [
-      '#1F1D0D', // lighter - amarelo esverdeado muito escuro (mais amarelado)
-      '#2F2C14', // 100
-      '#45421C', // 200
-      '#656129', // light
-      '#8A8537', // 400
-      '#E4D84A', // main - amarelo esverdeado claro (mais amarelado)
-      '#C4BC3F', // dark
-      '#A69F35', // 700
-      '#7D7A28', // darker
-      '#55551C' // 900
+      '#0A1621',
+      '#0F2233',
+      '#152E45',
+      '#1C3A57',
+      '#244669',
+      '#356891',
+      '#4A7FA3',
+      '#6B93B8',
+      '#9CB5CC',
+      '#E8EEF3'
     ];
-    errorColors = ['#341d1b', '#b03725', '#dd3f27', '#e9664d', '#fbd6c9'];
+    errorColors = ['#2a1414', '#8c2e30', '#b83d3f', '#e06668', '#fce8e9'];
     warningColors = ['#342a1a', '#83631a', '#dda116', '#e9ba3a', '#fbefb5'];
-    infoColors = ['#202734', '#416fb0', '#4c88dd', '#74a8e9', '#ecf4fb'];
-    successColors = ['#1f2e1c', '#449626', '#4fba28', '#74cf4d', '#e3fbd2'];
+    infoColors = ['#0F2233', '#244669', '#356891', '#6B93B8', '#E8EEF3'];
+    successColors = ['#142018', '#2d5c3a', '#40C266', '#70D890', '#e8f8ec'];
   }
 
   return {

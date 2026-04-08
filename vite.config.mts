@@ -24,7 +24,9 @@ export default defineConfig(({ mode }) => {
     },
     resolve: {
       alias: {
-        '@ant-design/icons': path.resolve(__dirname, 'node_modules/@ant-design/icons')
+        '@ant-design/icons': path.resolve(__dirname, 'node_modules/@ant-design/icons'),
+        // Alinha com tsconfig baseUrl "src" para imports do tipo "assets/..."
+        assets: path.resolve(__dirname, 'src/assets')
         // Add more aliases as needed
       },
       // Garante uma única instância de React em todas as libs
@@ -58,9 +60,12 @@ export default defineConfig(({ mode }) => {
       include: [
         'react',
         'react-dom',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
         'react-is',
         'react-router-dom',
         '@emotion/react',
+        '@emotion/react/jsx-runtime',
         '@emotion/styled',
         '@emotion/cache',
         'prop-types',

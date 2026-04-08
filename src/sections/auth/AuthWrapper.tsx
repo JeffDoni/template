@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom';
 import AuthFooter from 'components/cards/AuthFooter';
 import AuthCard from './AuthCard';
 import AuthBackground from './AuthBackground';
-import logoImage from 'assets/images/logo/swift-soft.svg';
+import logoImage from 'assets/images/logo/simple-swift-soft.svg';
 
 interface Props {
   children: ReactElement;

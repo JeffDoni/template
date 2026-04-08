@@ -1,12 +1,6 @@
 // ==============================|| OVERRIDES - AUTOCOMPLETE ||============================== //
 
 export default function Autocomplete(theme: any) {
-  const glass = {
-    backdropFilter: 'blur(10px) saturate(120%)',
-    WebkitBackdropFilter: 'blur(10px) saturate(120%)',
-    border: '1px solid rgba(255,255,255,.08)'
-  };
-
   return {
     MuiAutocomplete: {
       styleOverrides: {
@@ -24,10 +18,11 @@ export default function Autocomplete(theme: any) {
           height: 'auto'
         },
         paper: {
-          backgroundImage: `${theme.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important',
+          backgroundImage: 'none !important',
+          backgroundColor: `${theme.palette.background.paper} !important`,
           borderRadius: theme.shape.borderRadius,
-          ...glass
+          border: `1px solid ${theme.palette.divider}`,
+          boxShadow: theme.customShadows.z1
         },
         option: {
           '&[aria-selected="true"]': {
@@ -42,10 +37,11 @@ export default function Autocomplete(theme: any) {
     MuiSelect: {
       styleOverrides: {
         paper: {
-          backgroundImage: `${theme.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important',
+          backgroundImage: 'none !important',
+          backgroundColor: `${theme.palette.background.paper} !important`,
           borderRadius: theme.shape.borderRadius,
-          ...glass
+          border: `1px solid ${theme.palette.divider}`,
+          boxShadow: theme.customShadows.z1
         }
       }
     }

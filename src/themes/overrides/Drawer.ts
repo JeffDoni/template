@@ -3,11 +3,6 @@ import { Theme } from '@mui/material/styles';
 // ==============================|| OVERRIDES - DRAWER ||============================== //
 
 export default function Drawer(theme: Theme) {
-  const glass = {
-    backdropFilter: 'blur(10px) saturate(120%)',
-    WebkitBackdropFilter: 'blur(10px) saturate(120%)',
-    border: '1px solid rgba(255,255,255)'
-  };
   return {
     MuiDrawer: {
       styleOverrides: {
@@ -15,14 +10,15 @@ export default function Drawer(theme: Theme) {
           '& .MuiBackdrop-root': {
             backdropFilter: 'blur(6px)',
             WebkitBackdropFilter: 'blur(6px)',
-            backgroundColor: 'rgba(0,0,0,.95)'
+            backgroundColor: 'rgba(0,0,0,0.45)'
           }
         },
         paper: {
-          backgroundImage: `${theme.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important',
+          backgroundImage: 'none !important',
+          backgroundColor: `${theme.palette.background.paper} !important`,
           borderRadius: theme.shape.borderRadius,
-          ...glass
+          border: `1px solid ${theme.palette.divider}`,
+          boxShadow: theme.customShadows.z1
         }
       }
     }

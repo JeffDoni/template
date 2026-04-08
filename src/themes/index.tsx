@@ -66,83 +66,92 @@ export default function ThemeCustomization({ children }: ThemeCustomizationProps
   const themes: Theme = createTheme(themeOptions);
   themes.components = componentsOverride(themes);
 
-  // Fundo global branco (sem gradiente)
+  // Fundo global alinhado ao site (default #F9F9F9)
   themes.components = {
     ...themes.components,
     MuiCssBaseline: {
       styleOverrides: {
         'html, body, #root': {
           minHeight: '100%',
-          backgroundColor: '#FFFFFF',
+          backgroundColor: themes.palette.background.default,
           backgroundImage: 'none'
         }
       }
     },
-    // SUPERFÍCIES: garantimos gradiente/transparência em todos os principais contêineres
+    // SUPERFÍCIES: fundo branco sólido (legibilidade)
     MuiAppBar: {
       styleOverrides: {
         root: {
-          backgroundImage: `${themes.customGradients.toolbarBg} !important`,
-          backgroundColor: 'transparent !important',
-          backdropFilter: 'saturate(120%) blur(6px)'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`,
+          backdropFilter: 'none',
+          WebkitBackdropFilter: 'none'
         }
       }
     },
     MuiPaper: {
       styleOverrides: {
         root: {
-          // default: transparente para deixar ver o gradiente do body quando não queremos gradiente próprio
-          backgroundColor: 'transparent !important'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`,
+          backdropFilter: 'none',
+          WebkitBackdropFilter: 'none'
         },
-        // para elevações comuns aplicamos um gradiente sutil
         elevation1: {
-          backgroundImage: `${themes.customGradients.paperBg} !important`,
-          backgroundColor: `transparent !important`,
-          backdropFilter: 'blur(10px) saturate(120%)',
-          WebkitBackdropFilter: 'blur(10px) saturate(120%)'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`,
+          backdropFilter: 'none',
+          WebkitBackdropFilter: 'none'
         },
         elevation2: {
-          backgroundImage: `${themes.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`
         },
         elevation3: {
-          backgroundImage: `${themes.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`
         },
         outlined: {
-          backgroundImage: `${themes.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`
         }
       }
     },
     MuiCard: {
       styleOverrides: {
         root: {
-          backgroundImage: `${themes.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`
         }
       }
     },
     MuiDrawer: {
       styleOverrides: {
+        root: {
+          '& .MuiBackdrop-root': {
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+            backgroundColor: 'rgba(0,0,0,0.45)'
+          }
+        },
         paper: {
-          backgroundImage: `${themes.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`,
+          backdropFilter: 'none',
+          WebkitBackdropFilter: 'none'
         }
       }
     },
     MuiMenu: {
       styleOverrides: {
         paper: {
-          backgroundImage: `${themes.customGradients.paperBg} !important`,
-          // Garante contraste adequado no dropdown (não usar branco do user-agent)
-          backgroundColor: `${themes.palette.mode === 'dark' ? 'rgba(10,10,26,0.92)' : themes.palette.background.paper} !important`,
-          backdropFilter: 'blur(10px) saturate(120%)',
-          WebkitBackdropFilter: 'blur(10px) saturate(120%)',
-          border: '1px solid rgba(255,255,255,.08)',
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`,
+          backdropFilter: 'none',
+          WebkitBackdropFilter: 'none',
+          border: `1px solid ${themes.palette.divider}`,
           color: `${themes.palette.text.primary} !important`,
-          boxShadow: '0 8px 32px rgba(0,0,0,0.35)',
-          // força cor da lista interna
+          boxShadow: themes.customShadows.z1,
           '& .MuiList-root': {
             color: `${themes.palette.text.primary} !important`,
             background: 'transparent'
@@ -168,24 +177,36 @@ export default function ThemeCustomization({ children }: ThemeCustomizationProps
     MuiPopover: {
       styleOverrides: {
         paper: {
-          backgroundImage: `${themes.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`,
+          border: `1px solid ${themes.palette.divider}`,
+          boxShadow: themes.customShadows.z1
         }
       }
     },
     MuiDialog: {
       styleOverrides: {
         paper: {
-          backgroundImage: `${themes.customGradients.paperBg} !important`,
-          backgroundColor: 'transparent !important'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.background.paper} !important`,
+          border: `1px solid ${themes.palette.divider}`,
+          boxShadow: themes.customShadows.z1
         }
       }
     },
     MuiTooltip: {
       styleOverrides: {
         tooltip: {
-          backgroundImage: `${themes.customGradients.toolbarBg} !important`,
-          backgroundColor: 'transparent !important'
+          backgroundImage: 'none !important',
+          backgroundColor: `${themes.palette.grey[100]} !important`,
+          color: `${themes.palette.text.primary} !important`,
+          border: `1px solid ${themes.palette.divider}`,
+          boxShadow: themes.customShadows.z1,
+          backdropFilter: 'none',
+          WebkitBackdropFilter: 'none'
+        },
+        arrow: {
+          color: `${themes.palette.grey[100]} !important`
         }
       }
     },
