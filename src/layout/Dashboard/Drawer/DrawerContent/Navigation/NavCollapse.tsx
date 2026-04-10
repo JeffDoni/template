@@ -38,6 +38,8 @@ import RightOutlined from '@ant-design/icons/RightOutlined';
 // types
 import { NavItemType } from 'types/menu';
 
+const FLEX_ROW_BOX = { display: 'flex', alignItems: 'center', width: '100%' } as const;
+
 type VirtualElement = {
   getBoundingClientRect: () => DOMRect;
   contextElement?: Element;
@@ -334,7 +336,7 @@ export default function NavCollapse({ menu, level, parentId, setSelectedItems, s
           className={anchorEl ? 'Mui-selected' : ''}
           sx={{ '&.Mui-selected': { bgcolor: 'transparent' } }}
         >
-          <Box onClick={handlerIconLink} sx={FlexBox}>
+          <Box onClick={handlerIconLink} sx={FLEX_ROW_BOX}>
             {menuIcon && (
               <ListItemIcon sx={{ my: 'auto', minWidth: !menu.icon ? 18 : 28, color: 'secondary.dark' }}>{menuIcon}</ListItemIcon>
             )}

@@ -1,5 +1,6 @@
 // material-ui
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
 
 // project imports
 import DrawerHeaderStyled from './DrawerHeaderStyled';
@@ -12,27 +13,29 @@ interface Props {
   open: boolean;
 }
 
-// Altura útil do logo = 2× toolbar (dobro do slot anterior de ~60px)
-const LOGO_SLOT_HEIGHT_MULT = 2;
-
 // ==============================|| DRAWER HEADER ||============================== //
 
 export default function DrawerHeader({ open }: Props) {
-  const downLG = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+  // Logo só na AppBar (menu horizontal); drawer vertical começa no menu.
+  const theme = useTheme();
+  const downLG = useMediaQuery((t) => t.breakpoints.down('lg'));
 
   const { menuOrientation } = useConfig();
   const isHorizontal = menuOrientation === MenuOrientation.HORIZONTAL && !downLG;
+
+  if (!isHorizontal) {
+    return null;
+  }
 
   return (
     <DrawerHeaderStyled
       open={open}
       sx={{
-        // 2×60px logo + padding vertical 8+8
-        minHeight: isHorizontal ? 'unset' : (theme) => Number(theme.mixins.toolbar.minHeight) * LOGO_SLOT_HEIGHT_MULT + 16,
-        width: isHorizontal ? { xs: '100%', lg: '424px' } : 'initial',
-        paddingTop: isHorizontal ? { xs: '10px', lg: '0' } : '8px',
-        paddingBottom: isHorizontal ? { xs: '18px', lg: '0' } : '8px',
-        paddingLeft: isHorizontal ? { xs: '24px', lg: '0' } : open ? '24px' : 0
+        minHeight: 'unset',
+        width: { xs: '100%', lg: '424px' },
+        paddingTop: { xs: '10px', lg: '0' },
+        paddingBottom: { xs: '18px', lg: '0' },
+        paddingLeft: { xs: '24px', lg: '0' }
       }}
     >
       <Logo
@@ -40,14 +43,8 @@ export default function DrawerHeader({ open }: Props) {
         sx={{
           width: open ? '90%' : '100%',
           maxWidth: '100%',
-          height: (theme) =>
-            isHorizontal
-              ? theme.mixins.toolbar.minHeight
-              : Number(theme.mixins.toolbar.minHeight) * LOGO_SLOT_HEIGHT_MULT,
-          maxHeight: (theme) =>
-            isHorizontal
-              ? theme.mixins.toolbar.minHeight
-              : Number(theme.mixins.toolbar.minHeight) * LOGO_SLOT_HEIGHT_MULT,
+          height: theme.mixins.toolbar.minHeight,
+          maxHeight: theme.mixins.toolbar.minHeight,
           minWidth: 0,
           display: 'flex',
           alignItems: 'center',

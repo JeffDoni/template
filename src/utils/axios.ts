@@ -1,4 +1,7 @@
-import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import axios, { AxiosError, InternalAxiosRequestConfig, AxiosResponse } from 'axios';
+
+import { USE_MOCK_API } from 'config';
+import { getMockAxiosResponseData } from './apiMock';
 
 // Helpers simples p/ token em memória/localStorage
 const KEY = 'serviceToken';
@@ -10,6 +13,22 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_APP_API_URL || 'http://localhost:22211',
   withCredentials: true // envia/recebe o cookie 'rt' nas chamadas ao /auth/refresh
 });
+
+if (USE_MOCK_API) {
+  api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+    config.adapter = async (): Promise<AxiosResponse> => {
+      const data = getMockAxiosResponseData(config);
+      return {
+        data,
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        config
+      };
+    };
+    return config;
+  });
+}
 
 // ---------- Helpers
 const getLang = () => {

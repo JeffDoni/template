@@ -186,5 +186,7 @@
   "contract": "Contrato",
   "transcriptions": "Transcrições",
   "transcriptions-list": "Lista de transcrições",
-  "transcriptions-new": "Transcrever"
+  "transcriptions-new": "Transcrever",
+  "ai-lab": "Agentes de IA",
+  "ai-agents": "Meus agentes"
 }

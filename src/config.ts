@@ -19,6 +19,12 @@ export const getBrandColors = (isDark: boolean) => ({
   ivory: isDark ? '#E8EEF3' : BRAND_IVORY
 });
 
+/**
+ * Quando true (via .env `VITE_APP_USE_MOCK=true`), o login e as chamadas HTTP
+ * usam dados simulados — sem backend. Para produção, defina `VITE_APP_USE_MOCK=false`.
+ */
+export const USE_MOCK_API = import.meta.env.VITE_APP_USE_MOCK === 'true';
+
 export const APP_DEFAULT_PATH = '/devices';
 export const HORIZONTAL_MAX_ITEM = 7;
 export const DRAWER_WIDTH = 260;

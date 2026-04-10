@@ -5,6 +5,8 @@ import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import Button from '@mui/material/Button';
 import FormHelperText from '@mui/material/FormHelperText';
 import Link from '@mui/material/Link';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
 import InputAdornment from '@mui/material/InputAdornment';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import Stack from '@mui/material/Stack';
@@ -21,24 +23,27 @@ import { motion } from 'framer-motion';
 import IconButton from 'components/@extended/IconButton';
 import AnimateButton from 'components/@extended/AnimateButton';
 import useAuth from 'hooks/useAuth';
-import faviconLogo from 'assets/images/logo/simple-swift-soft.svg';
 
 // assets
 import EyeOutlined from '@ant-design/icons/EyeOutlined';
 import EyeInvisibleOutlined from '@ant-design/icons/EyeInvisibleOutlined';
-import UserOutlined from '@ant-design/icons/UserOutlined';
-import SafetyOutlined from '@ant-design/icons/SafetyOutlined';
 import MailOutlined from '@ant-design/icons/MailOutlined';
 import LockOutlined from '@ant-design/icons/LockOutlined';
 
 // ============================|| JWT - LOGIN ||============================ //
 
-const BLUE = '#01427A';
-const INPUT_BG = '#F8FAFF';
-const PILL_BG = '#EEF3FF';
-const PILL_ACTIVE_BG = '#DCE8FF';
+/** Navy do layout de login (mock — mesma meia tela e títulos) */
+const BLUE = '#0D2141';
+const ACCENT_RED = '#9C0A0D';
+const LINK_GREEN = '#40C266';
+/** Fundo dos campos — mesmo tom do modelo (cinza bem claro) */
+const INPUT_BG = '#F3F4F6';
 const ERROR_RED = '#9C0A0D';
 const MUTED = 'rgba(35,49,66,0.65)';
+const PLACEHOLDER_GRAY = '#9CA3AF';
+const ICON_GRAY = '#9CA3AF';
+/** ~8–10px como no layout de referência */
+const INPUT_RADIUS_PX = 10;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -62,23 +67,6 @@ export interface AuthLoginProps {
   registerPath?: string;
 }
 
-function LogoMarkSmall() {
-  return (
-    <Box
-      sx={{
-        width: 36,
-        height: 36,
-        flexShrink: 0,
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}
-    >
-      <Box component="img" src={faviconLogo} alt="Gaideski" sx={{ width: 36, height: 36, display: 'block', objectFit: 'contain', borderRadius: 1 }} />
-    </Box>
-  );
-}
-
 export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginProps) {
   const { login } = useAuth();
   const [showPassword, setShowPassword] = React.useState(false);
@@ -95,7 +83,10 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
     bgcolor: 'transparent',
     boxShadow: 'none !important',
     color: '#233142',
-    '&::placeholder': { color: MUTED, opacity: 1 },
+    fontSize: '0.9375rem',
+    fontFamily: "'Public Sans', 'Roboto', 'Helvetica Neue', sans-serif",
+    minHeight: 52,
+    '&::placeholder': { color: PLACEHOLDER_GRAY, opacity: 1 },
     '&:hover': { border: 'none !important', boxShadow: 'none !important' },
     '&.Mui-focused': { border: 'none !important', boxShadow: 'none !important', outline: 'none' },
     '&.Mui-error': { border: 'none !important', boxShadow: 'none !important' },
@@ -104,19 +95,23 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
     '&.Mui-focused .MuiOutlinedInput-notchedOutline': { border: 'none !important', borderWidth: 0 },
     '&.Mui-error .MuiOutlinedInput-notchedOutline': { border: 'none !important', borderWidth: 0 },
     '& fieldset': { border: 'none !important', borderWidth: 0 },
-    '& .MuiOutlinedInput-input': { outline: 'none' },
+    '& .MuiOutlinedInput-input': { outline: 'none', py: '14px' },
     '& .MuiOutlinedInput-input:focus': { outline: 'none' }
   };
 
-  const wrapInput = (hasError: boolean, focusedExtra?: boolean) => ({
-    borderRadius: 2,
+  /** Contorno definido pelo bloco cinza; sem borda forte; foco só com halo suave */
+  const wrapInput = (hasError: boolean) => ({
+    borderRadius: `${INPUT_RADIUS_PX}px`,
     border: '1px solid',
-    borderColor: hasError ? ERROR_RED : 'rgba(11,79,168,0.24)',
+    borderColor: hasError ? alpha(ERROR_RED, 0.85) : 'transparent',
     bgcolor: INPUT_BG,
-    transition: 'border-color 0.2s',
+    transition: 'box-shadow 0.2s ease, border-color 0.2s ease',
+    boxShadow: 'none',
     '&:focus-within': {
-      borderColor: hasError ? ERROR_RED : BLUE,
-      boxShadow: focusedExtra || hasError ? `0 0 0 1px ${alpha(BLUE, 0.28)}` : undefined
+      borderColor: hasError ? alpha(ERROR_RED, 0.85) : 'transparent',
+      boxShadow: hasError
+        ? `0 0 0 2px ${alpha(ERROR_RED, 0.2)}`
+        : `0 0 0 2px ${alpha(BLUE, 0.1)}, 0 1px 2px ${alpha('#000', 0.04)}`
     }
   });
 
@@ -153,21 +148,12 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
           <form noValidate onSubmit={handleSubmit}>
             <Stack spacing={2.75}>
               <motion.div variants={itemVariants as any}>
-                <Stack alignItems="center" spacing={1.5} sx={{ mb: 0.5 }}>
-                  <Stack direction="row" alignItems="center" spacing={1.25}>
-                    <LogoMarkSmall />
-                    <Box>
-                      <Typography sx={{ color: BLUE, fontWeight: 700, fontSize: '1.125rem', lineHeight: 1.2 }}>Gaideski</Typography>
-                      <Typography sx={{ color: BLUE, fontWeight: 700, fontSize: '0.7rem', letterSpacing: '0.14em', lineHeight: 1.2 }}>
-                        CONTABIL
-                      </Typography>
-                    </Box>
-                  </Stack>
-                  <Typography variant="h5" sx={{ color: '#233142', fontWeight: 700, fontSize: '1.35rem', textAlign: 'center' }}>
-                    Bem-vindo
+                <Stack alignItems="flex-start" spacing={0.75} sx={{ mb: 0.5 }}>
+                  <Typography variant="h5" sx={{ color: BLUE, fontWeight: 700, fontSize: '1.5rem', textAlign: 'left', width: '100%' }}>
+                    Bem-vindo de volta
                   </Typography>
-                  <Typography sx={{ color: MUTED, fontSize: '0.8125rem', textAlign: 'center', maxWidth: 320 }}>
-                    Acesse sua conta
+                  <Typography sx={{ color: MUTED, fontSize: '0.9375rem', textAlign: 'left', width: '100%', lineHeight: 1.5 }}>
+                    Entre na sua conta para continuar
                   </Typography>
                 </Stack>
               </motion.div>
@@ -177,9 +163,16 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
                   component="label"
                   htmlFor="email-login"
                   variant="body2"
-                  sx={{ display: 'block', mb: 0.75, color: BLUE, fontWeight: 600, fontSize: '0.75rem' }}
+                  sx={{
+                    display: 'block',
+                    mb: 0.875,
+                    color: BLUE,
+                    fontWeight: 600,
+                    fontSize: '0.875rem',
+                    fontFamily: "'Public Sans', 'Roboto', sans-serif"
+                  }}
                 >
-                  Email
+                  E-mail
                 </Typography>
                 <Box sx={wrapInput(Boolean(submitCount > 0 && errors.email))}>
                   <OutlinedInput
@@ -194,11 +187,15 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
                     error={Boolean(submitCount > 0 && errors.email)}
                     sx={inputFieldSx}
                     startAdornment={
-                      <InputAdornment position="start" sx={{ mr: 1 }}>
-                        <MailOutlined style={{ color: MUTED, fontSize: 18 }} />
+                      <InputAdornment position="start" sx={{ ml: 0.5, mr: 0.25 }}>
+                        <MailOutlined style={{ color: ICON_GRAY, fontSize: 18 }} />
                       </InputAdornment>
                     }
-                    slotProps={{ input: { sx: { py: 1.35, px: 0.5 } } }}
+                    slotProps={{
+                      input: {
+                        sx: { pl: 1, pr: 1.5 }
+                      }
+                    }}
                   />
                 </Box>
                 {submitCount > 0 && errors.email && (
@@ -213,7 +210,14 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
                   component="label"
                   htmlFor="password-login"
                   variant="body2"
-                  sx={{ display: 'block', mb: 0.75, color: BLUE, fontWeight: 600, fontSize: '0.75rem' }}
+                  sx={{
+                    display: 'block',
+                    mb: 0.875,
+                    color: BLUE,
+                    fontWeight: 600,
+                    fontSize: '0.875rem',
+                    fontFamily: "'Public Sans', 'Roboto', sans-serif"
+                  }}
                 >
                   Senha
                 </Typography>
@@ -230,19 +234,24 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
                     error={Boolean(submitCount > 0 && errors.password)}
                     sx={inputFieldSx}
                     startAdornment={
-                      <InputAdornment position="start" sx={{ mr: 1 }}>
-                        <LockOutlined style={{ color: MUTED, fontSize: 18 }} />
+                      <InputAdornment position="start" sx={{ ml: 0.5, mr: 0.25 }}>
+                        <LockOutlined style={{ color: ICON_GRAY, fontSize: 18 }} />
                       </InputAdornment>
                     }
-                    slotProps={{ input: { sx: { py: 1.35, px: 0.5, pr: 0.5 } } }}
+                    slotProps={{
+                      input: {
+                        sx: { pl: 1, pr: 0.5 }
+                      }
+                    }}
                     endAdornment={
-                      <InputAdornment position="end">
+                      <InputAdornment position="end" sx={{ pr: 0.5 }}>
                         <IconButton
                           aria-label="Alternar visibilidade da senha"
                           onClick={handleClickShowPassword}
                           onMouseDown={handleMouseDownPassword}
                           edge="end"
-                          sx={{ color: MUTED, '&:hover': { color: BLUE } }}
+                          size="small"
+                          sx={{ color: ICON_GRAY, '&:hover': { color: BLUE } }}
                         >
                           {showPassword ? <EyeOutlined /> : <EyeInvisibleOutlined />}
                         </IconButton>
@@ -255,6 +264,36 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
                     {errors.password}
                   </FormHelperText>
                 )}
+              </motion.div>
+
+              <motion.div variants={itemVariants as any}>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        name="rememberMe"
+                        checked={values.rememberMe}
+                        onChange={handleChange}
+                        size="small"
+                        sx={{ color: MUTED, '&.Mui-checked': { color: BLUE } }}
+                      />
+                    }
+                    label={<Typography sx={{ fontSize: '0.8125rem', color: MUTED }}>Lembrar de mim</Typography>}
+                  />
+                  <Link
+                    component={RouterLink}
+                    to={forgotPasswordUrl}
+                    underline="hover"
+                    sx={{
+                      fontSize: '0.8125rem',
+                      fontWeight: 600,
+                      color: LINK_GREEN,
+                      '&:hover': { color: '#2daf57' }
+                    }}
+                  >
+                    Esqueceu a senha?
+                  </Link>
+                </Box>
               </motion.div>
 
               {errors.submit && (
@@ -275,19 +314,19 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
                     type="submit"
                     sx={{
                       py: 1.5,
-                      borderRadius: 2,
+                      borderRadius: `${INPUT_RADIUS_PX}px`,
                       fontSize: '0.9375rem',
                       fontWeight: 700,
                       textTransform: 'none',
                       color: '#FFFFFF',
-                      background: `linear-gradient(180deg, ${alpha(BLUE, 0.96)} 0%, #0A438D 52%, #083772 100%)`,
-                      boxShadow: `0 4px 16px ${alpha(BLUE, 0.28)}`,
+                      bgcolor: ACCENT_RED,
+                      boxShadow: `0 4px 14px ${alpha(ACCENT_RED, 0.35)}`,
                       '&:hover': {
-                        background: `linear-gradient(180deg, #0D5EC8 0%, ${BLUE} 55%, #083772 100%)`,
-                        boxShadow: `0 6px 20px ${alpha(BLUE, 0.36)}`
+                        bgcolor: '#7E080B',
+                        boxShadow: `0 6px 18px ${alpha(ACCENT_RED, 0.45)}`
                       },
                       '&.Mui-disabled': {
-                        background: alpha(BLUE, 0.35),
+                        background: alpha(ACCENT_RED, 0.35),
                         color: 'rgba(255,255,255,0.65)'
                       }
                     }}
@@ -295,25 +334,6 @@ export default function AuthLogin({ isDemo = false, registerPath }: AuthLoginPro
                     Entrar
                   </Button>
                 </AnimateButton>
-              </motion.div>
-
-              <motion.div variants={itemVariants as any}>
-                <Link
-                  component={RouterLink}
-                  to={forgotPasswordUrl}
-                  variant="body2"
-                  underline="hover"
-                  sx={{
-                    display: 'block',
-                    textAlign: 'center',
-                    color: MUTED,
-                    fontSize: '0.8125rem',
-                    fontWeight: 500,
-                    '&:hover': { color: BLUE }
-                  }}
-                >
-                  Esqueci minha senha
-                </Link>
               </motion.div>
 
               {registerPath && (

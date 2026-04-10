@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { ReactElement } from 'react';
 import Box from '@mui/material/Box';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
@@ -17,15 +18,12 @@ import { useIntl } from 'react-intl';
 import SearchOutlined from '@ant-design/icons/SearchOutlined';
 import SafetyOutlined from '@ant-design/icons/SafetyOutlined';
 import UserOutlined from '@ant-design/icons/UserOutlined';
-import AIIcon from 'components/icons/AIIcon';
-
 import { listRules } from 'api/rules';
 import { listRoles } from 'api/roles';
 import type { RuleItem } from 'types/rules';
 import type { RoleRow } from 'types/roles';
 import { openSnackbar } from 'api/snackbar';
 import CustomersList from 'sections/customers/CustomersList';
-import AiUsagePage from 'pages/ai-usage';
 import { Link as RouterLink } from 'react-router-dom';
 import Link from '@mui/material/Link';
 
@@ -212,19 +210,9 @@ function ClientsTab() {
   );
 }
 
-// ==============================|| ADMINISTRATION - USO DA IA ||============================== //
-
-function AiUsageTab() {
-  return (
-    <Box sx={{ mt: 0 }}>
-      <AiUsagePage />
-    </Box>
-  );
-}
-
 // ==============================|| ADMINISTRATION PAGE ||============================== //
 
-type TabId = 'functions' | 'clients' | 'ai-usage';
+type TabId = 'functions' | 'clients';
 
 export default function AdministrationPage() {
   const intl = useIntl();
@@ -236,23 +224,19 @@ export default function AdministrationPage() {
         return intl.formatMessage({ id: 'administration-functions' });
       case 'clients':
         return intl.formatMessage({ id: 'customer' });
-      case 'ai-usage':
-        return intl.formatMessage({ id: 'ai-usage' });
       default:
         return id;
     }
   };
 
-  const tabIcon = (id: TabId) => {
+  const tabIcon = (id: TabId): ReactElement | undefined => {
     switch (id) {
       case 'functions':
         return <SafetyOutlined />;
       case 'clients':
         return <UserOutlined />;
-      case 'ai-usage':
-        return <AIIcon />;
       default:
-        return null;
+        return undefined;
     }
   };
 
@@ -267,12 +251,10 @@ export default function AdministrationPage() {
         >
           <Tab value="functions" label={tabLabel('functions')} icon={tabIcon('functions')} iconPosition="start" />
           <Tab value="clients" label={tabLabel('clients')} icon={tabIcon('clients')} iconPosition="start" />
-          <Tab value="ai-usage" label={tabLabel('ai-usage')} icon={tabIcon('ai-usage')} iconPosition="start" />
         </Tabs>
 
         {tab === 'functions' && <FunctionsTab />}
         {tab === 'clients' && <ClientsTab />}
-        {tab === 'ai-usage' && <AiUsageTab />}
       </MainCard>
     </Box>
   );

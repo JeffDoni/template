@@ -6,6 +6,8 @@ import { NavItemType } from 'types/menu';
  * Itens com `permissionDisabled: true` são mantidos mesmo sem permissão (serão desabilitados).
  */
 export function filterMenuByPermission(items: NavItemType[], userRules: string[]): NavItemType[] {
+  if (userRules.includes('*')) return items;
+
   return items
     .filter((item) => {
       if (!item.rule) return true;

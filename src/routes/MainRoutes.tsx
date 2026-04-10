@@ -30,7 +30,7 @@ const DepartmentsPage = Loadable(lazy(() => import('pages/departments')));
 // NOVO: Empresa
 const CompanyPage = Loadable(lazy(() => import('pages/company')));
 
-// Administração (abas: Funções, Clientes, Uso da IA)
+// Administração (abas: Funções, Clientes)
 const AdministrationPage = Loadable(lazy(() => import('pages/administration')));
 
 // NOVO: Clientes
@@ -43,9 +43,6 @@ const EditClientPage = Loadable(lazy(() => import('pages/clients/[id]/edit')));
 // NOVO: Bloqueios de Conta
 const AccountBlocksPage = Loadable(lazy(() => import('pages/security/account-blocks')));
 
-// NOVO: Uso da IA
-const AiUsagePage = Loadable(lazy(() => import('pages/ai-usage')));
-
 // NOVO: Contratos
 const ContractTemplatesPage = Loadable(lazy(() => import('pages/contracts/templates')));
 const ContractsPage = Loadable(lazy(() => import('pages/contracts')));
@@ -53,6 +50,9 @@ const NewContractPage = Loadable(lazy(() => import('pages/contracts/new')));
 const ContractViewPage = Loadable(lazy(() => import('pages/contracts/[id]')));
 const EditContractPage = Loadable(lazy(() => import('pages/contracts/[id]/edit')));
 
+const AgentsListPage = Loadable(lazy(() => import('pages/agents')));
+const AgentNewPage = Loadable(lazy(() => import('pages/agents/AgentNewPage')));
+const AgentChatPage = Loadable(lazy(() => import('pages/agents/AgentChatPage')));
 
 // NOVO: Financeiro
 
@@ -123,8 +123,16 @@ const MainRoutes = {
           element: <SensitiveFieldsPage />
         },
         {
-          path: 'ai-usage',
-          element: <AiUsagePage />
+          path: 'ai-agents',
+          element: <AgentsListPage />
+        },
+        {
+          path: 'ai-agents/new',
+          element: <AgentNewPage />
+        },
+        {
+          path: 'ai-agents/:agentId',
+          element: <AgentChatPage />
         },
         // NOVO: Contratos
         {

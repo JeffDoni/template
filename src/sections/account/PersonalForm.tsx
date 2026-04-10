@@ -481,8 +481,8 @@ export default function PersonalForm() {
                       <InputAdornment position="end">
                         <IconButton
                           edge="end"
-                          onClick={() => searchCEP(values.postalCode)}
-                          disabled={searchingCEP || digitsOnly(values.postalCode).length !== 8}
+                          onClick={() => searchCEP(String(values.postalCode ?? ''))}
+                          disabled={searchingCEP || digitsOnly(String(values.postalCode ?? '')).length !== 8}
                           size="small"
                         >
                           {searchingCEP ? <CircularProgress size={18} /> : <SearchOutlined />}

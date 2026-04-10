@@ -5,8 +5,8 @@ import AppstoreOutlined from '@ant-design/icons/AppstoreOutlined';
 import SettingOutlined from '@ant-design/icons/SettingOutlined';
 import UserOutlined from '@ant-design/icons/UserOutlined';
 import BankOutlined from '@ant-design/icons/BankOutlined';
-import AIIcon from 'components/icons/AIIcon';
-
+import ThunderboltOutlined from '@ant-design/icons/ThunderboltOutlined';
+import BulbOutlined from '@ant-design/icons/BulbOutlined';
 // type
 import { NavItemType } from 'types/menu';
 
@@ -18,7 +18,8 @@ const icons = {
   SettingOutlined,
   UserOutlined,
   BankOutlined,
-  AIIcon
+  ThunderboltOutlined,
+  BulbOutlined
 };
 
 // ==============================|| MENU ITEMS - PAGES ||============================== //
@@ -74,19 +75,25 @@ const pages: NavItemType = {
           icon: icons.UserOutlined,
           url: '/clients',
           rule: 'customers.read'
-        },
-        {
-          id: 'ai-usage',
-          title: 'ai-usage',
-          type: 'item',
-          icon: icons.AIIcon,
-          url: '/ai-usage',
-          rule: 'ai.usage.read'
         }
       ]
     },
-   
-    
+    {
+      id: 'ai-lab',
+      title: 'ai-lab',
+      type: 'collapse',
+      icon: icons.ThunderboltOutlined,
+      children: [
+        {
+          id: 'ai-agents',
+          title: 'ai-agents',
+          type: 'item',
+          icon: icons.BulbOutlined,
+          url: '/ai-agents',
+          rule: 'ai.agents.read'
+        }
+      ]
+    }
   ]
 };
 

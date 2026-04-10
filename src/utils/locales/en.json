@@ -180,5 +180,7 @@
   "contract": "Contract",
   "transcriptions": "Transcriptions",
   "transcriptions-list": "Transcription list",
-  "transcriptions-new": "Transcribe new audio/video"
+  "transcriptions-new": "Transcribe new audio/video",
+  "ai-lab": "AI agents",
+  "ai-agents": "My agents"
 }

@@ -53,8 +53,12 @@ export default function MainDrawer({ window }: Props) {
                 boxSizing: 'border-box',
                 width: DRAWER_WIDTH,
                 borderRight: 'none',
-                borderRadius: (theme) => `${theme.shape.borderRadius * 2}px 0 0 ${theme.shape.borderRadius * 2}px`,
-                boxShadow: (theme) => theme.customShadows.z1
+                borderRadius: (theme: Theme) => {
+                  const br = theme.shape.borderRadius;
+                  const n = typeof br === 'number' ? br : 8;
+                  return `${n * 2}px 0 0 ${n * 2}px`;
+                },
+                boxShadow: (theme: Theme) => theme.customShadows.z1
               }
             }
           }}
